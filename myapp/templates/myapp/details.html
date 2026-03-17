@@ -1,0 +1,20 @@
+
+{% extends 'myapp/base.html'%}
+{% block body%}
+
+    <div>
+        <div class="m-10 flex ">
+            <div>
+                <img class="w-80 rounded-lg" src="{{ item.item_image}}" alt="">
+            </div>
+            <div class="mx-12 space-y-5">
+                <div class="font-bold text-4xl">{{item.item_name}}</div>
+                <div>{{item.item_desc}}</div>
+                <div class="text-green-600 font-bold text-3xl">{{item.item_price}}$</div>
+                <a class="bg-yellow-500 px-4 py-2 rounded-md font-bold text-white" href="{% url 'myapp:update_item' item.id %}">Edit</a>
+                <a class="bg-red-500 px-4 py-2 rounded-md font-bold text-white" href="{% url 'myapp:delete_item' item.id%}">Delete</a>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}

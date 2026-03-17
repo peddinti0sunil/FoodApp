@@ -1,0 +1,11 @@
+{% extends 'myapp/base.html'%}
+{% block body%}
+
+
+<form method="post">
+    {% csrf_token %}
+    <h5>are you sure ?you want delete it ?</h5>
+    <button type="submit" class="bg-green-500 px-4 py-2 rounded-md font-bold text-white">Confirm</button>
+
+</form>
+{%endblock%}

@@ -1,0 +1,7 @@
+<form method="post">
+    {%csrf_token%}
+    {{form.as_p}}
+    <button type="submit">Login</button>
+</form>
+not registered?
+<a href="{% url 'user_register'%}"><button>Register</button></a>

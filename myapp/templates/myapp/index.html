@@ -1,0 +1,23 @@
+{% extends 'myapp/base.html'%}
+{% block body%}
+      <div>
+            {% for item in item_list %}
+            <div class="m-10 bg-purple-100 w-4/10 mx-auto flex justify-between items-start rounded-md">
+                  <div>
+                        <img class="w-64 rounded-lg" src="{{ item.item_image}}" alt="">
+                  </div>
+                  <div class="m-10">
+                        <div class="font-bold">{{item.item_name}}</div>
+                        <div>{{item.item_desc}}</div>
+                        <div class="text-green-600 font-bold">{{item.item_price}}$</div>
+                  </div>
+                  <div>
+                        <a class="bg-red-400 text-white font-bold px-2 py-2 rounded-md align-middle" href="{% url 'myapp:details' item.id %}">View details</a>
+                  </div>
+            </div>  
+            {% endfor %}    
+      </div>
+
+
+{% endblock %}
+
